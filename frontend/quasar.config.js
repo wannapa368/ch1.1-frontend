@@ -1,4 +1,4 @@
-// Configuration for your app
+﻿// Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
 
 import { defineConfig } from '#q-app'
@@ -14,7 +14,7 @@ export default defineConfig((/* ctx */) => {
     boot: [
     ],
 
-    // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#css
+    // https://v2.quasar.dev/quasar-config-file#css
     css: [
       'app.scss'
     ],
@@ -68,10 +68,15 @@ export default defineConfig((/* ctx */) => {
     devServer: {
       // vueDevtools: true,
       // https: true,
+      proxy: {
+        '/api': {
+          target: 'http://127.0.0.1:3000',
+        },
+      },
       open: true // opens browser window automatically
     },
 
-    // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
+    // https://v2.quasar.dev/quasar-config-file#framework
     framework: {
       config: {},
 
@@ -109,8 +114,8 @@ export default defineConfig((/* ctx */) => {
     // https://v2.quasar.dev/quasar-cli-vite/developing-ssr/configuring-ssr
     ssr: {
       /**
-       * The default port that the production server should use
-       * (gets superseded if process.env.PORT is specified at runtime)
+- The default port that the production server should use
+- (gets superseded if process.env.PORT is specified at runtime)
        */
       prodPort: 3000,
       middlewares: [
@@ -223,12 +228,12 @@ export default defineConfig((/* ctx */) => {
       // extendBexManifestJson (json) {},
 
       /**
-       * The list of extra scripts (js/ts) not in your bex manifest that you want to
-       * compile and use in your browser extension. Maybe dynamic use them?
+- The list of extra scripts (js/ts) not in your bex manifest that you want to
+- compile and use in your browser extension. Maybe dynamic use them?
        *
-       * Each entry in the list should be a relative filename to /src-bex/
+- Each entry in the list should be a relative filename to /src-bex/
        *
-       * @example [ 'my-script.ts', 'sub-folder/my-other-script.js' ]
+- @example [ 'my-script.ts', 'sub-folder/my-other-script.js' ]
        */
       extraScripts: []
     }
