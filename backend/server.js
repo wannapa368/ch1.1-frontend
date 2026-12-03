@@ -7,6 +7,11 @@ const port = Number(process.env.PORT ?? 3000)
 const logsDir = path.join(__dirname, 'logs')
 const accessLog = path.join(logsDir, 'access.log')
 
+const studentInfo = {
+  fullName: 'วรรณภา ฉัตรทอง',
+  studentId: '6704101368',
+}
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' })
 })
@@ -15,13 +20,14 @@ app.get('/api/demo', async (_req, res, next) => {
   try {
     await appendFile(accessLog, `${new Date().toISOString()} GET /api/demo\n`)
     res.json({
+      student: studentInfo,
       git: {
         title: 'Advanced Git Workflow',
-        detail: 'ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request',
+        detail: `ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request เพิ่ม: ${studentInfo.fullName}`,
       },
       docker: {
         title: 'Advanced Docker',
-        detail: 'ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose',
+        detail: `ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose: ${studentInfo.studentId}`,
       },
     })
   } catch (error) {

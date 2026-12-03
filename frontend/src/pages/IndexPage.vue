@@ -31,7 +31,7 @@
           {{ apiError }}
         </q-banner>
         <q-list v-else-if="apiData" bordered separator class="q-mt-sm">
-          <q-item v-for="(item, key) in apiData" :key="key">
+          <q-item v-for="item in apiEntries" :key="item.key">
             <q-item-section>
               <q-item-label>{{ item.title }}</q-item-label>
               <q-item-label caption>{{ item.detail }}</q-item-label>
@@ -52,7 +52,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import axios from 'axios'
 
 const dockerCommands = ref([
@@ -86,6 +86,17 @@ const dockerCommands = ref([
 const apiData = ref(null)
 const loading = ref(false)
 const apiError = ref('')
+
+const apiEntries = computed(() => {
+  if (!apiData.value) return []
+  return Object.entries(apiData.value)
+    .filter(([key, value]) => key !== 'student' && value && typeof value === 'object' && value.title)
+    .map(([key, value]) => ({
+      key,
+      title: value.title,
+      detail: value.detail
+    }))
+})
 
 async function fetchData() {
   loading.value = true
